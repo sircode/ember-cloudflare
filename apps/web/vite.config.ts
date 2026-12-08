@@ -44,7 +44,7 @@ function roomIcons(): Plugin {
 }
 
 /**
- * Serves Emojibase's English emoji data, which the composer's emoji picker reads (emoji-panel.tsx), at
+ * Serves Emojibase's English emoji data, which the emoji picker reads (emoji-panel.tsx), at
  * /emojibase/en/, from the emojibase-data package: from Ember itself, since the page's Content-Security-Policy
  * keeps it from asking a CDN, and a CDN would hear from everyone who opens the picker.
  */
@@ -146,5 +146,9 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
+    // Node 26 has web storage of its own, whose localStorage is undefined without --localstorage-file, and
+    // Vitest gives the tests jsdom's localStorage and sessionStorage only where Node has none, so the tests'
+    // workers turn Node's off. Node 22 and 24 take the flag too.
+    execArgv: ["--no-experimental-webstorage"],
   },
 });
