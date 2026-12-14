@@ -3,13 +3,8 @@
 </p>
 
 <p align="center">
-<<<<<<< HEAD
-  A real-time chat app that runs entirely on Cloudflare. <br>
-  Rooms, threads, DMs, files, search, bots and push notifications, deployed in one click.
-=======
   A real-time chat app that runs entirely on Cloudflare.<br>
   Rooms, threads, DMs, huddles, files, search, AI agents, bots and push notifications, deployed in one click.
->>>>>>> ember/v0.7.0
 </p>
 
 <p align="center">
